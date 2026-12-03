@@ -54,19 +54,19 @@ const {
 
     <!-- Creator Credits -->
     <dl class="mt-4 space-y-1.5 border-t border-border pt-3 font-mono text-xs">
-      <div class="flex justify-between gap-2">
+      <div class="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-2">
         <dt class="uppercase tracking-wider text-muted">Release</dt>
-        <dd class="text-right text-accent"><time datetime={isoDate}>{releaseDate}</time></dd>
+        <dd class="text-accent sm:text-right"><time datetime={isoDate}>{releaseDate}</time></dd>
       </div>
       <div class="flex justify-between gap-2">
         <dt class="uppercase tracking-wider text-muted">Author</dt>
         <dd class="truncate text-right text-ink">{author}</dd>
       </div>
-      <div class="flex justify-between gap-2">
+      <div class="hidden justify-between gap-2 sm:flex">
         <dt class="uppercase tracking-wider text-muted">Artist</dt>
         <dd class="truncate text-right text-ink">{artist}</dd>
       </div>
-      <div class="flex justify-between gap-2">
+      <div class="hidden justify-between gap-2 sm:flex">
         <dt class="uppercase tracking-wider text-muted">UPC</dt>
         <dd class="truncate text-right text-ink">{upc}</dd>
       </div>

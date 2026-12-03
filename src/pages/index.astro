@@ -106,19 +106,19 @@ const publisherGroups = [...byPublisher.entries()].sort(([a], [b]) => a.localeCo
 
 <Layout title={`New Releases — ${displayDate}`}>
   <header class="border-b border-rule">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-      <a href="/" class="font-mono text-2xl font-medium uppercase tracking-widest text-ink">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
+      <a href="/" class="font-mono text-xl font-medium uppercase tracking-widest text-ink sm:text-2xl">
         COMIX<span class="text-accent">DROP</span>
       </a>
-      <nav aria-label="Primary" class="flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-ink-muted">
+      <nav aria-label="Primary" class="flex items-center gap-4 font-mono text-xs uppercase tracking-wider text-ink-muted sm:gap-6">
         <a href="/" class="text-ink">This Week</a>
         <a href="/upcoming" class="transition-colors hover:text-ink">Upcoming</a>
-        <a href="#publishers" class="transition-colors hover:text-ink">Publishers</a>
+        <a href="#publisher-sections" class="hidden transition-colors hover:text-ink sm:inline">Publishers</a>
       </nav>
     </div>
   </header>
 
-  <main class="mx-auto max-w-7xl px-6 py-12">
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
     <section class="mb-10 border-b border-rule pb-8">
       <div class="mb-3 flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider text-ink-muted">
         <span class="inline-block h-2 w-2 bg-accent"></span>
@@ -128,7 +128,7 @@ const publisherGroups = [...byPublisher.entries()].sort(([a], [b]) => a.localeCo
       </div>
 
       <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <h1 class="text-5xl text-ink md:text-6xl">Weekly Comic Releases</h1>
+        <h1 class="text-3xl text-ink sm:text-5xl md:text-6xl">Weekly Comic Releases</h1>
         <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">
           {comics.length} Issues &mdash; {publisherGroups.length} Publishers
         </p>
@@ -139,13 +139,13 @@ const publisherGroups = [...byPublisher.entries()].sort(([a], [b]) => a.localeCo
       <div id="publisher-filters" class="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter by publisher">
         <button
           data-filter=""
-          class="publisher-filter border border-rule px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-muted transition-colors hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-paper"
+          class="publisher-filter border border-rule px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-ink-muted transition-colors hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-paper"
           aria-pressed="true"
         >All</button>
         {publisherGroups.map(([publisher]) => (
           <button
             data-filter={publisher}
-            class="publisher-filter border border-rule px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-muted transition-colors hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-paper"
+            class="publisher-filter border border-rule px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-ink-muted transition-colors hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-paper"
             aria-pressed="false"
           >
             {publisher}
