@@ -1,0 +1,50 @@
+@import url('https://googleapis.com');
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Archival Light Palette */
+  --color-paper: #F6F5F0;
+  --color-surface: #EFECE6;
+  --color-border: #D6D3CB;
+  --color-ink: #141413;
+  --color-muted: #57534E;
+  --color-accent: #D9381E;
+
+  /* Dark Collector Palette (Optional: swap defaults below if going dark-first) */
+  --color-obsidian: #111113;
+  --color-obsidian-surface: #18181B;
+  --color-obsidian-border: #27272A;
+  --color-obsidian-ink: #F4F4F5;
+  --color-obsidian-muted: #A1A1AA;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}

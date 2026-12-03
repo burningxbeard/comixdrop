@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+@theme {
+  /* ── Fonts ── */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'Courier New', monospace;
+
+  /* ── Color tokens — newsprint light ── */
+  --color-paper:     #FFFEF7; /* bright newsprint */
+  --color-surface:   #FFFBE8; /* warm panel fill */
+  --color-rule:      #1A1A1A; /* thick ink border */
+  --color-ink:       #0D0D0D; /* black ink */
+  --color-ink-muted: #7A6248; /* warm brown ink */
+  --color-accent:    #E5001A; /* vivid comic red */
+}
+
+/* ── Dark mode — midnight city ── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-paper:     #131C30;
+    --color-surface:   #1C2947;
+    --color-rule:      #3A5490;
+    --color-ink:       #F2E8D0;
+    --color-ink-muted: #9BAED0;
+    --color-accent:    #FFCC00;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-paper:     #131C30;
+  --color-surface:   #1C2947;
+  --color-rule:      #3A5490;
+  --color-ink:       #F2E8D0;
+  --color-ink-muted: #9BAED0;
+  --color-accent:    #FFCC00;
+}
+
+html {
+  font-size: 18px; /* +2pt over browser default 16px */
+}

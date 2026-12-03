@@ -1,11 +1,202 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import ComicCard from '../components/ComicCard.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const releaseDate = '2026-12-03';
+const displayDate = 'Wednesday, Dec 03, 2026';
+
+const comics = [
+  {
+    title: 'The Last Signal',
+    issueNumber: '#12',
+    releaseDate: 'DEC 03, 2026',
+    isoDate: '2026-12-03',
+    author: 'Nnedi Okorafor',
+    artist: 'Tula Lotay',
+    edition: 'Cover A',
+    publisher: 'Image Comics',
+    coverUrl: 'https://placehold.co/400x600/1a1a2e/e0e0e0?text=The+Last+Signal',
+  },
+  {
+    title: 'Dusk Protocol',
+    issueNumber: '#04',
+    releaseDate: 'DEC 03, 2026',
+    isoDate: '2026-12-03',
+    author: 'Ram V',
+    artist: 'Filipe Andrade',
+    edition: 'Cover A',
+    publisher: 'Image Comics',
+    coverUrl: 'https://placehold.co/400x600/0d1b2a/e0e0e0?text=Dusk+Protocol',
+  },
+  {
+    title: 'Bone Garden',
+    issueNumber: '#07',
+    releaseDate: 'DEC 03, 2026',
+    isoDate: '2026-12-03',
+    author: 'Jeff Lemire',
+    artist: 'Andrea Sorrentino',
+    edition: 'Cover A',
+    publisher: 'Dark Horse Comics',
+    coverUrl: 'https://placehold.co/400x600/1b1b1b/e0e0e0?text=Bone+Garden',
+  },
+  {
+    title: 'Bone Garden',
+    issueNumber: '#07',
+    releaseDate: 'DEC 03, 2026',
+    isoDate: '2026-12-03',
+    author: 'Jeff Lemire',
+    artist: 'Andrea Sorrentino',
+    edition: 'Variant B',
+    publisher: 'Dark Horse Comics',
+    coverUrl: 'https://placehold.co/400x600/2a1b1b/e0e0e0?text=Bone+Garden+Variant',
+  },
+  {
+    title: 'Neon Pastoral',
+    issueNumber: '#01',
+    releaseDate: 'DEC 03, 2026',
+    isoDate: '2026-12-03',
+    author: 'Marjorie Liu',
+    artist: 'Sana Takeda',
+    edition: 'Cover A',
+    publisher: 'Marvel Comics',
+    coverUrl: 'https://placehold.co/400x600/1a0a2e/e0e0e0?text=Neon+Pastoral',
+  },
+  {
+    title: 'Red Meridian',
+    issueNumber: '#23',
+    releaseDate: 'DEC 03, 2026',
+    isoDate: '2026-12-03',
+    author: 'Tom King',
+    artist: 'Mitch Gerads',
+    edition: 'Cover A',
+    publisher: 'DC Comics',
+    coverUrl: 'https://placehold.co/400x600/0a1a0a/e0e0e0?text=Red+Meridian',
+  },
+  {
+    title: 'The Veil',
+    issueNumber: '#09',
+    releaseDate: 'DEC 03, 2026',
+    isoDate: '2026-12-03',
+    author: 'Kelly Thompson',
+    artist: 'Carmen Carnero',
+    edition: 'Cover A',
+    publisher: 'Marvel Comics',
+    coverUrl: 'https://placehold.co/400x600/1a0a0a/e0e0e0?text=The+Veil',
+  },
+  {
+    title: 'Hollow Earth',
+    issueNumber: '#02',
+    releaseDate: 'DEC 03, 2026',
+    isoDate: '2026-12-03',
+    author: 'Chip Kidd',
+    artist: 'Dave Taylor',
+    edition: 'Cover A',
+    publisher: 'BOOM! Studios',
+    coverUrl: 'https://placehold.co/400x600/0a1a1a/e0e0e0?text=Hollow+Earth',
+  },
+];
+
+const byPublisher = new Map<string, typeof comics>();
+for (const comic of comics) {
+  if (!byPublisher.has(comic.publisher)) byPublisher.set(comic.publisher, []);
+  byPublisher.get(comic.publisher)!.push(comic);
+}
+const publisherGroups = [...byPublisher.entries()].sort(([a], [b]) => a.localeCompare(b));
 ---
 
-<Layout>
-	<Welcome />
+<Layout title={`New Releases — ${displayDate}`}>
+  <header class="border-b border-rule">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <a href="/" class="font-mono text-2xl font-medium uppercase tracking-widest text-ink">
+        COMIX<span class="text-accent">DROP</span>
+      </a>
+      <nav aria-label="Primary" class="flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-ink-muted">
+        <a href="/" class="text-ink">This Week</a>
+        <a href="/upcoming" class="transition-colors hover:text-ink">Upcoming</a>
+        <a href="#publishers" class="transition-colors hover:text-ink">Publishers</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-6 py-12">
+    <section class="mb-10 border-b border-rule pb-8">
+      <div class="mb-3 flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider text-ink-muted">
+        <span class="inline-block h-2 w-2 bg-accent"></span>
+        <span>Release Cycle</span>
+        <span>/</span>
+        <time datetime={releaseDate} class="text-ink">{displayDate}</time>
+      </div>
+
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <h1 class="text-5xl text-ink md:text-6xl">Weekly Comic Releases</h1>
+        <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">
+          {comics.length} Issues &mdash; {publisherGroups.length} Publishers
+        </p>
+      </div>
+    </section>
+
+    <section aria-label="Comic release list">
+      <div id="publisher-filters" class="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter by publisher">
+        <button
+          data-filter=""
+          class="publisher-filter border border-rule px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-muted transition-colors hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-paper"
+          aria-pressed="true"
+        >All</button>
+        {publisherGroups.map(([publisher]) => (
+          <button
+            data-filter={publisher}
+            class="publisher-filter border border-rule px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-muted transition-colors hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-paper"
+            aria-pressed="false"
+          >
+            {publisher}
+          </button>
+        ))}
+      </div>
+
+      <div id="publisher-sections">
+        {publisherGroups.map(([publisher, cards]) => (
+          <section
+            data-publisher-section={publisher}
+            class="mb-14"
+            aria-label={publisher}
+          >
+            <div class="mb-6 flex items-baseline gap-4 border-b border-rule pb-3">
+              <h2 class="font-mono text-lg font-medium uppercase tracking-widest text-ink">{publisher}</h2>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">{cards.length} {cards.length === 1 ? 'issue' : 'issues'}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              {cards.map((comic) => (
+                <ComicCard {...comic} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <p id="no-results" class="hidden font-mono text-sm text-ink-muted">No results for that publisher this week.</p>
+    </section>
+
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('.publisher-filter');
+  const sections = document.querySelectorAll<HTMLElement>('[data-publisher-section]');
+  const noResults = document.getElementById('no-results')!;
+
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filters.forEach(b => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+
+      const filter = btn.dataset.filter!;
+      let visible = 0;
+
+      sections.forEach(section => {
+        const match = !filter || section.dataset.publisherSection === filter;
+        section.hidden = !match;
+        if (match) visible++;
+      });
+
+      noResults.classList.toggle('hidden', visible > 0);
+    });
+  });
+</script>
+  </main>
 </Layout>

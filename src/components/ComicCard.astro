@@ -1,0 +1,75 @@
+---
+interface Props {
+  title: string;
+  issueNumber: string;
+  releaseDate: string;
+  isoDate: string;
+  author: string;
+  artist: string;
+  edition: string;
+  publisher: string;
+  coverUrl: string;
+  upc?: string;
+}
+
+const {
+  title,
+  issueNumber,
+  releaseDate,
+  isoDate,
+  author,
+  artist,
+  edition,
+  publisher,
+  coverUrl,
+  upc = '—',
+} = Astro.props;
+---
+
+<article class="group flex flex-col overflow-hidden rounded-sm border border-rule bg-surface transition-colors hover:border-ink-muted/60">
+  <!-- Cover Artwork -->
+  <div class="relative aspect-[2/3] w-full overflow-hidden border-b border-border bg-paper">
+    <img
+      src={coverUrl}
+      alt={`${title} ${issueNumber} (${edition}) cover art`}
+      loading="lazy"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+    />
+    <span class="absolute top-2 left-2 border border-border bg-paper/90 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-ink">
+      {edition}
+    </span>
+  </div>
+
+  <!-- Catalog Metadata -->
+  <div class="flex flex-1 flex-col justify-between p-4">
+    <div>
+      <div class="mb-2 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+        <span>{publisher}</span>
+      </div>
+
+      <h2 class="font-sans text-base font-semibold leading-snug tracking-tight text-ink">
+        {title} <span class="font-mono text-sm font-normal text-muted">{issueNumber}</span>
+      </h2>
+    </div>
+
+    <!-- Creator Credits -->
+    <dl class="mt-4 space-y-1.5 border-t border-border pt-3 font-mono text-xs">
+      <div class="flex justify-between gap-2">
+        <dt class="uppercase tracking-wider text-muted">Release</dt>
+        <dd class="text-right text-accent"><time datetime={isoDate}>{releaseDate}</time></dd>
+      </div>
+      <div class="flex justify-between gap-2">
+        <dt class="uppercase tracking-wider text-muted">Author</dt>
+        <dd class="truncate text-right text-ink">{author}</dd>
+      </div>
+      <div class="flex justify-between gap-2">
+        <dt class="uppercase tracking-wider text-muted">Artist</dt>
+        <dd class="truncate text-right text-ink">{artist}</dd>
+      </div>
+      <div class="flex justify-between gap-2">
+        <dt class="uppercase tracking-wider text-muted">UPC</dt>
+        <dd class="truncate text-right text-ink">{upc}</dd>
+      </div>
+    </dl>
+  </div>
+</article>
